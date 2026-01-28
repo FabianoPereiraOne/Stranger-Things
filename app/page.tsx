@@ -1,65 +1,74 @@
-import Image from "next/image";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from "@/components/ui/select"
+import { ArrowUpRight } from "lucide-react"
+import Image from "next/image"
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div>
+      <section className='w-full min-h-screen  bg-[url("/assets/1.webp")] bg-cover bg-position-[50%_0] flex flex-col items-center justify-center relative'>
+        <header className='absolute left-0 top-0  p-[2vw] w-full flex items-center justify-between'>
+          <Image
+            className='h-15 w-30 object-contain'
+            width={200}
+            height={60}
+            src='/assets/logo.webp'
+            alt='Stranger Things Logo'
+          />
+
+          <Image
+            className='h-15 w-30 object-contain'
+            width={200}
+            height={60}
+            src='/assets/netflix.svg'
+            alt='Netflix Logo'
+          />
+        </header>
+        <main className='w-full h-auto flex items-center justify-between gap-2 pb-[8vw] px-[8vw]'>
+          <div className='flex flex-col gap-3'>
+            <h3 className='text-white/80 tracking-[0.4em] text-2xl uppercase'>
+              The Experience
+            </h3>
+            <h1 className='text-white/95 text-6xl font-(family-name:--font-benguiat) word-break'>
+              Stranger
+              <br /> Things
+            </h1>
+          </div>
+          <div className='flex flex-col gap-3 items-end'>
+            <p className='text-white/90 text-2xl max-w-[20vw] text-right'>
+              Descubra os seus poderes e vire o herói de sua própria aventura!
+            </p>
+            <Select>
+              <SelectTrigger
+                className={`border-0  rounded-none border-b border-zinc-300 hover:border-zinc-200 p-2  text-xl bg-transparent text-right  flex items-center justify-between [&>svg:last-of-type]:hidden  *:text-zinc-300 hover:*:text-zinc-200 ease-linear cursor-pointer data-[state=closed]:ring-0
+data-[state=closed]:ring-offset-0 data-[state=closed]:shadow-none focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:shadow-none`}
+              >
+                <SelectValue placeholder='Escolha sua cidade' />
+                <ArrowUpRight className=' h-4 w-4 ' />
+              </SelectTrigger>
+
+              <SelectContent>
+                <SelectItem value='0'>Escolha sua cidade</SelectItem>
+                <SelectItem value='1'>São Paulo</SelectItem>
+                <SelectItem value='2'>Rio de Janeiro</SelectItem>
+                <SelectItem value='3'>Belo Horizonte</SelectItem>
+                <SelectItem value='4'>Salvador</SelectItem>
+                <SelectItem value='5'>Curitiba</SelectItem>
+                <SelectItem value='6'>Porto Alegre</SelectItem>
+                <SelectItem value='7'>Recife</SelectItem>
+                <SelectItem value='8'>Fortaleza</SelectItem>
+                <SelectItem value='9'>Brasília</SelectItem>
+                <SelectItem value='10'>Manaus</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </main>
+      </section>
     </div>
-  );
+  )
 }
